@@ -1,7 +1,6 @@
 package controller;
 
-import view.MainMenu;
-
+import view.MainMen
 public class Main
 {
     public static void main(String[] args)
