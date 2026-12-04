@@ -5,12 +5,14 @@ public class Person
     private int id;
     private String name;
     private int age;
+    private String email;//nuevo atributo
 
-    public Person(int id, String name, int age)
+    public Person(int id, String name, int age, String email)//añado el email al constructor
     {
         this.id = id;
         this.name = name;
         this.age = age;
+        this.email = email;//nuevo atributo
     }
 
     public int getId()
@@ -42,4 +44,13 @@ public class Person
     {
         this.age = age;
     }
+    
+    public String getEmail() {
+        return email;
+    }//enseñar email
+
+    public void setEmail(String email) {
+        this.email = email;
+    }//conseguir email
+    
 }
