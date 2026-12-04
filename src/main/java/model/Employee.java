@@ -5,9 +5,9 @@ public class Employee extends Person
     private String department;
     private double salary;
 
-    public Employee(int id, String name, int age, String department, double salary)
+    public Employee(int id, String name, int age, String email, String department, double salary)//ponemos el atributo de la otra clase
     {
-        super(id, name, age);
+        super(id, name, age, email);//heredamos el nuevo atributo de la otra clase
         this.department = department;
         this.salary = salary;
     }
@@ -31,10 +31,12 @@ public class Employee extends Person
     {
         this.salary = salary;
     }
+    
+    
 
     @Override
     public String toString()
     {
-        return "Employee{" + "id=" + getId() + ", name=" + getName() + ", age=" + getAge() + ", department=" + department + ", salary=" + salary + '}';
-    }
+        return "Employee{" + "id=" + getId() + ", name=" + getName() + ", age=" + getAge() + ", email=" + getEmail() + ", department=" + department + ", salary=" + salary + '}';
+    }//Añadimos el nuevo atributo para que se imprima y se muestre
 }

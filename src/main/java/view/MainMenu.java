@@ -84,7 +84,7 @@ public class MainMenu extends javax.swing.JFrame
         getContentPane().add(jUpdateButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 150, 200, 70));
 
         jDelete.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Resources/DeleteEmployeeButton.png"))); // NOI18N
-        getContentPane().add(jDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 310, 190, 70));
+        getContentPane().add(jDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 310, 190, 70));
 
         jDeleteButton.setBorderPainted(false);
         jDeleteButton.setContentAreaFilled(false);
@@ -156,6 +156,7 @@ public class MainMenu extends javax.swing.JFrame
                 sb.append("ID: ").append(employee.getId())
                         .append(", Name: ").append(employee.getName())
                         .append(", Age: ").append(employee.getAge())
+                        .append(", Email: ").append(employee.getEmail())//Añado el atributo nuevo 
                         .append(", Department: ").append(employee.getDepartment())
                         .append(", Salary: ").append(employee.getSalary())
                         .append("\n");
@@ -214,12 +215,14 @@ public class MainMenu extends javax.swing.JFrame
         if (name == null) return null;
         String age = JOptionPane.showInputDialog(this, update ? "New age:" : "Enter the employee age:");
         if (age == null) return null;
+        String email = JOptionPane.showInputDialog(this, update ? "New email:" : "Enter the email name:");
+        if (email == null) return null;// añadimos un request del atributo nuevo
         int numericAge = Integer.parseInt(age);
         String department = JOptionPane.showInputDialog(this, update ? "New department:" : "Enter the employee department:");
         if (department == null) return null;
         String salary = JOptionPane.showInputDialog(this, update ? "New salary:" : "Enter the employee salary:");
         if (salary == null) return null;
-        return new Employee(id, name, numericAge, department, Double.parseDouble(salary));
+        return new Employee(id, name, numericAge, email, department, Double.parseDouble(salary));//Añadimos el nuevo atributo
     }
 
     private void showInvalidNumber()
