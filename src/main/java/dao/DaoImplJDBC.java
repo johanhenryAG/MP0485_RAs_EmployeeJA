@@ -93,6 +93,16 @@ public class DaoImplJDBC implements Dao
         }
         return employees;
     }
+    
+    @Override //logica para la base de datos
+    public void deleteAllEmployees() throws SQLException
+    {
+        String query = "DELETE FROM employees";
+        try (Connection con = connect(); PreparedStatement ps = con.prepareStatement(query)){
+        ps.executeUpdate();
+        }
+    }
+    
 
     private void assignData(PreparedStatement ps, Employee employee) throws SQLException
     {
