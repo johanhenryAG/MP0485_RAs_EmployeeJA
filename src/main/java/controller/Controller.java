@@ -33,6 +33,11 @@ public class Controller
     {
         return dao.listEmployees();
     }
+    
+    public void deleteAllEmployees() throws SQLException //Añadimos la nueva funcionalidad
+    {
+        dao.deleteAllEmployees();
+    }
 
     public void exit()
     {

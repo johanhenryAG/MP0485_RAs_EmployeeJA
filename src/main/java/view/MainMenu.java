@@ -53,6 +53,7 @@ public class MainMenu extends javax.swing.JFrame
         jListButton = new javax.swing.JButton();
         jExit = new javax.swing.JLabel();
         jExitButton = new javax.swing.JButton();
+        jDeleteAllButton = new javax.swing.JButton();
         jBackground = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -72,7 +73,7 @@ public class MainMenu extends javax.swing.JFrame
         getContentPane().add(jAddButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 70, 180, 70));
 
         jUpdate.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Resources/UpdateEmployeeButton.png"))); // NOI18N
-        getContentPane().add(jUpdate, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 150, 200, 70));
+        getContentPane().add(jUpdate, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 140, 200, 70));
 
         jUpdateButton.setBorderPainted(false);
         jUpdateButton.setContentAreaFilled(false);
@@ -84,7 +85,7 @@ public class MainMenu extends javax.swing.JFrame
         getContentPane().add(jUpdateButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 150, 200, 70));
 
         jDelete.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Resources/DeleteEmployeeButton.png"))); // NOI18N
-        getContentPane().add(jDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 310, 190, 70));
+        getContentPane().add(jDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 280, 190, 70));
 
         jDeleteButton.setBorderPainted(false);
         jDeleteButton.setContentAreaFilled(false);
@@ -93,10 +94,10 @@ public class MainMenu extends javax.swing.JFrame
                 jDeleteButtonActionPerformed(evt);
             }
         });
-        getContentPane().add(jDeleteButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 310, 190, 70));
+        getContentPane().add(jDeleteButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 280, 190, 70));
 
         jList.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Resources/EmployeeListButton.png"))); // NOI18N
-        getContentPane().add(jList, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 230, 180, 70));
+        getContentPane().add(jList, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 210, 180, 70));
 
         jListButton.setBorderPainted(false);
         jListButton.setContentAreaFilled(false);
@@ -105,7 +106,7 @@ public class MainMenu extends javax.swing.JFrame
                 jListButtonActionPerformed(evt);
             }
         });
-        getContentPane().add(jListButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 230, 180, 70));
+        getContentPane().add(jListButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 210, 180, 70));
 
         jExit.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Resources/ExitButton.png"))); // NOI18N
         getContentPane().add(jExit, new org.netbeans.lib.awtextra.AbsoluteConstraints(490, 10, 110, 70));
@@ -118,6 +119,14 @@ public class MainMenu extends javax.swing.JFrame
             }
         });
         getContentPane().add(jExitButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(490, 10, 110, 70));
+
+        jDeleteAllButton.setText("Delete All Employees");
+        jDeleteAllButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jDeleteAllButtonActionPerformed(evt);
+            }
+        });
+        getContentPane().add(jDeleteAllButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 360, 170, 60));
 
         jBackground.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         jBackground.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -209,6 +218,21 @@ public class MainMenu extends javax.swing.JFrame
         }
     }//GEN-LAST:event_jAddButtonActionPerformed
 
+    private void jDeleteAllButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jDeleteAllButtonActionPerformed
+        // logica para que funcione la funcionalidad en la vista
+        try
+        {
+            int option = JOptionPane.showConfirmDialog(this, "Are you sure you want to delete all employees?", "Confirm", JOptionPane.YES_NO_OPTION);
+            if (option != JOptionPane.YES_OPTION) return;
+            controller.deleteAllEmployees();
+            JOptionPane.showMessageDialog(this,"All employees deleted.");
+        }
+        catch (SQLException e)
+        {
+            showError("delete all", e);
+        }
+    }//GEN-LAST:event_jDeleteAllButtonActionPerformed
+
     private Employee requestEmployee(int id, boolean update)
     {
         String name = JOptionPane.showInputDialog(this, update ? "New name:" : "Enter the employee name:");
@@ -291,6 +315,7 @@ public class MainMenu extends javax.swing.JFrame
     private javax.swing.JButton jAddButton;
     private javax.swing.JLabel jBackground;
     private javax.swing.JLabel jDelete;
+    private javax.swing.JButton jDeleteAllButton;
     private javax.swing.JButton jDeleteButton;
     private javax.swing.JLabel jExit;
     private javax.swing.JButton jExitButton;
