@@ -7,6 +7,7 @@ import java.sql.SQLException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.JOptionPane;
+import java.util.List; //importamos para poder utilizar la funcion searchbyname
 
 public class MainMenu extends javax.swing.JFrame
 {
@@ -54,6 +55,7 @@ public class MainMenu extends javax.swing.JFrame
         jExit = new javax.swing.JLabel();
         jExitButton = new javax.swing.JButton();
         jDeleteAllButton = new javax.swing.JButton();
+        jSearchButton = new javax.swing.JButton();
         jBackground = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -97,7 +99,7 @@ public class MainMenu extends javax.swing.JFrame
         getContentPane().add(jDeleteButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 280, 190, 70));
 
         jList.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Resources/EmployeeListButton.png"))); // NOI18N
-        getContentPane().add(jList, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 210, 180, 70));
+        getContentPane().add(jList, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 210, 180, 70));
 
         jListButton.setBorderPainted(false);
         jListButton.setContentAreaFilled(false);
@@ -106,7 +108,7 @@ public class MainMenu extends javax.swing.JFrame
                 jListButtonActionPerformed(evt);
             }
         });
-        getContentPane().add(jListButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 210, 180, 70));
+        getContentPane().add(jListButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 210, 180, 70));
 
         jExit.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Resources/ExitButton.png"))); // NOI18N
         getContentPane().add(jExit, new org.netbeans.lib.awtextra.AbsoluteConstraints(490, 10, 110, 70));
@@ -127,6 +129,14 @@ public class MainMenu extends javax.swing.JFrame
             }
         });
         getContentPane().add(jDeleteAllButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 360, 170, 60));
+
+        jSearchButton.setText("Search Employee");
+        jSearchButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jSearchButtonActionPerformed(evt);
+            }
+        });
+        getContentPane().add(jSearchButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 220, 140, 50));
 
         jBackground.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         jBackground.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -233,6 +243,38 @@ public class MainMenu extends javax.swing.JFrame
         }
     }//GEN-LAST:event_jDeleteAllButtonActionPerformed
 
+    private void jSearchButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jSearchButtonActionPerformed
+        // TODO add your handling code here:
+        try
+    {
+        String name = JOptionPane.showInputDialog(this, "Enter the name of the employee to search:");
+        if (name == null) return;
+
+        List<Employee> employees = controller.searchEmployeesByName(name.trim()); //llama al controlador
+        if (employees.isEmpty())
+        {
+            JOptionPane.showMessageDialog(this, "No employees were found with that name.");
+            return;
+        }
+        StringBuilder sb = new StringBuilder();
+        for (Employee employee : employees)
+        {
+            sb.append("ID: ").append(employee.getId())
+                    .append(", Name: ").append(employee.getName())
+                    .append(", Age: ").append(employee.getAge())
+                    .append(", Email: ").append(employee.getEmail())
+                    .append(", Department: ").append(employee.getDepartment())
+                    .append(", Salary: ").append(employee.getSalary())
+                    .append("\n");
+        }
+        JOptionPane.showMessageDialog(this, sb.toString());
+    }
+    catch (SQLException e)
+    {
+        showError("search", e);
+    }
+    }//GEN-LAST:event_jSearchButtonActionPerformed
+
     private Employee requestEmployee(int id, boolean update)
     {
         String name = JOptionPane.showInputDialog(this, update ? "New name:" : "Enter the employee name:");
@@ -322,6 +364,7 @@ public class MainMenu extends javax.swing.JFrame
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jList;
     private javax.swing.JButton jListButton;
+    private javax.swing.JButton jSearchButton;
     private javax.swing.JLabel jUpdate;
     private javax.swing.JButton jUpdateButton;
     // End of variables declaration//GEN-END:variables

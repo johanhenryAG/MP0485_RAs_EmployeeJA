@@ -34,10 +34,17 @@ public class Controller
         return dao.listEmployees();
     }
     
+    public List<Employee> searchEmployeesByName(String name) throws SQLException
+    {
+        return dao.searchEmployeesByName(name);
+    }
+    
     public void deleteAllEmployees() throws SQLException //Añadimos la nueva funcionalidad
     {
         dao.deleteAllEmployees();
     }
+    
+    
 
     public void exit()
     {

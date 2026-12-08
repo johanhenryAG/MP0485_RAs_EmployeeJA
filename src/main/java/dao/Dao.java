@@ -14,5 +14,9 @@ public interface Dao
 
     List<Employee> listEmployees() throws SQLException;
     
+    List<Employee> searchEmployeesByName(String name) throws SQLException; //Añadimos la nueva funcionalidad
+    
     void deleteAllEmployees() throws SQLException; //Añadimos la nueva funcionalidad
+    
+    
 }
