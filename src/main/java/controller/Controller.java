@@ -23,6 +23,11 @@ public class Controller
     {
         return dao.updateEmployee(employee);
     }
+    
+    public int countEmployees() throws SQLException
+    {
+        return dao.countEmployees();
+    }
 
     public boolean deleteEmployee(int id) throws SQLException
     {
