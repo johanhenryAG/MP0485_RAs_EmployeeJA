@@ -56,6 +56,7 @@ public class MainMenu extends javax.swing.JFrame
         jExitButton = new javax.swing.JButton();
         jDeleteAllButton = new javax.swing.JButton();
         jSearchButton = new javax.swing.JButton();
+        jCountButton = new javax.swing.JButton();
         jBackground = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -87,7 +88,7 @@ public class MainMenu extends javax.swing.JFrame
         getContentPane().add(jUpdateButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 150, 200, 70));
 
         jDelete.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Resources/DeleteEmployeeButton.png"))); // NOI18N
-        getContentPane().add(jDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 280, 190, 70));
+        getContentPane().add(jDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 280, 190, 70));
 
         jDeleteButton.setBorderPainted(false);
         jDeleteButton.setContentAreaFilled(false);
@@ -96,7 +97,7 @@ public class MainMenu extends javax.swing.JFrame
                 jDeleteButtonActionPerformed(evt);
             }
         });
-        getContentPane().add(jDeleteButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 280, 190, 70));
+        getContentPane().add(jDeleteButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 280, 190, 70));
 
         jList.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Resources/EmployeeListButton.png"))); // NOI18N
         getContentPane().add(jList, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 210, 180, 70));
@@ -128,7 +129,7 @@ public class MainMenu extends javax.swing.JFrame
                 jDeleteAllButtonActionPerformed(evt);
             }
         });
-        getContentPane().add(jDeleteAllButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 360, 170, 60));
+        getContentPane().add(jDeleteAllButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 280, 170, 60));
 
         jSearchButton.setText("Search Employee");
         jSearchButton.addActionListener(new java.awt.event.ActionListener() {
@@ -136,7 +137,15 @@ public class MainMenu extends javax.swing.JFrame
                 jSearchButtonActionPerformed(evt);
             }
         });
-        getContentPane().add(jSearchButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 220, 140, 50));
+        getContentPane().add(jSearchButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 210, 170, 60));
+
+        jCountButton.setText("Count Employees");
+        jCountButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jCountButtonActionPerformed(evt);
+            }
+        });
+        getContentPane().add(jCountButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 360, 180, 60));
 
         jBackground.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         jBackground.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -275,6 +284,11 @@ public class MainMenu extends javax.swing.JFrame
     }
     }//GEN-LAST:event_jSearchButtonActionPerformed
 
+    private void jCountButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCountButtonActionPerformed
+        // TODO add your handling code here:
+        new EmployeeCount(this, true, controller).setVisible(true);
+    }//GEN-LAST:event_jCountButtonActionPerformed
+
     private Employee requestEmployee(int id, boolean update)
     {
         String name = JOptionPane.showInputDialog(this, update ? "New name:" : "Enter the employee name:");
@@ -356,6 +370,7 @@ public class MainMenu extends javax.swing.JFrame
     private javax.swing.JLabel jAdd;
     private javax.swing.JButton jAddButton;
     private javax.swing.JLabel jBackground;
+    private javax.swing.JButton jCountButton;
     private javax.swing.JLabel jDelete;
     private javax.swing.JButton jDeleteAllButton;
     private javax.swing.JButton jDeleteButton;

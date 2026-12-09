@@ -18,5 +18,5 @@ public interface Dao
     
     void deleteAllEmployees() throws SQLException; //Añadimos la nueva funcionalidad
     
-    
+    int countEmployees() throws SQLException; //Añadimos la nueva funcionalidad
 }

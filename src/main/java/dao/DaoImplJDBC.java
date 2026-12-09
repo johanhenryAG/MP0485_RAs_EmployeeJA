@@ -65,6 +65,18 @@ public class DaoImplJDBC implements Dao
             return ps.executeUpdate() > 0;
         }
     }
+    
+    @Override
+    public int countEmployees() throws SQLException
+    {
+        try (Connection con = connect();
+            PreparedStatement ps = con.prepareStatement("SELECT COUNT(*) FROM employees");
+            ResultSet rs = ps.executeQuery())
+        {
+            rs.next();
+            return rs.getInt(1);
+        }
+    }
 
     @Override
     public boolean deleteEmployee(int id) throws SQLException
