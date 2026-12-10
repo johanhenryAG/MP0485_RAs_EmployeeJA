@@ -107,6 +107,29 @@ public class DaoImplJDBC implements Dao
     }
     
     
+    @Override
+    public List<Employee> listEmployeesBySalary(double minSalary) throws SQLException
+    {
+        List<Employee> employees = new ArrayList<>();
+        
+        String query = "SELECT id, name, age, email, department, salary FROM employees WHERE salary > ?";
+        
+        try (Connection con = connect(); 
+                PreparedStatement ps = con.prepareStatement(query))//añado el nombre del atributo
+        {        
+            ps.setDouble(1, minSalary);
+            try (ResultSet rs = ps.executeQuery())
+            {
+                while (rs.next())
+                {
+                    employees.add(new Employee(rs.getInt("id"), rs.getString("name"),
+                        rs.getInt("age"), rs.getString("email"), rs.getString("department"), rs.getDouble("salary")));//añado el nuevo atributo con su tipo de dato
+                }
+            }
+        }
+        return employees;
+    }
+    
 @Override
 public List<Employee> searchEmployeesByName(String name) throws SQLException
 {
