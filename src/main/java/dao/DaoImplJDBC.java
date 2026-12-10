@@ -130,23 +130,25 @@ public class DaoImplJDBC implements Dao
         return employees;
     }
     
-@Override
-public List<Employee> searchEmployeesByName(String name) throws SQLException
-{
-    List<Employee> employees = new ArrayList<>();
-    String query = "SELECT id, name, age, email, department, salary FROM employees WHERE name LIKE ?";
-    try (Connection con = connect(); PreparedStatement ps = con.prepareStatement(query))
+    @Override
+    public List<Employee> searchEmployeesByName(String name) throws SQLException
     {
-        ps.setString(1, "%" + name + "%");
-        ResultSet rs = ps.executeQuery();
-        while (rs.next())
+        List<Employee> employees = new ArrayList<>();
+        String query = "SELECT id, name, age, email, department, salary FROM employees WHERE name LIKE ?";
+        try (Connection con = connect(); PreparedStatement ps = con.prepareStatement(query))
         {
-            employees.add(new Employee(rs.getInt("id"), rs.getString("name"),
-                    rs.getInt("age"), rs.getString("email"), rs.getString("department"), rs.getDouble("salary")));
+            ps.setString(1, "%" + name + "%");
+            try (ResultSet rs = ps.executeQuery())
+            {
+                while (rs.next())
+                {
+                    employees.add(new Employee(rs.getInt("id"), rs.getString("name"),
+                        rs.getInt("age"), rs.getString("email"), rs.getString("department"), rs.getDouble("salary")));
+                }
+            }
         }
+        return employees;
     }
-    return employees;
-}
     
     @Override //logica para la base de datos
     public void deleteAllEmployees() throws SQLException

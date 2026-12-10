@@ -13,9 +13,7 @@ import java.sql.SQLException;
  * @author Johan
  */
 public class EmployeeCount extends javax.swing.JDialog {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(EmployeeCount.class.getName());
-    
+        
     private final Controller controller;
     
     /**
@@ -30,9 +28,7 @@ public class EmployeeCount extends javax.swing.JDialog {
         this.controller = controller;
         
         initComponents();
-        
-        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        
+                
         setLocationRelativeTo(parent);
         
         setTitle("Employee Count");

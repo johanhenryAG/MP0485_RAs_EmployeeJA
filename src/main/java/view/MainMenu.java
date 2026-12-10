@@ -339,9 +339,9 @@ public class MainMenu extends javax.swing.JFrame
         if (name == null) return null;
         String age = JOptionPane.showInputDialog(this, update ? "New age:" : "Enter the employee age:");
         if (age == null) return null;
-        String email = JOptionPane.showInputDialog(this, update ? "New email:" : "Enter the email name:");
-        if (email == null) return null;// añadimos un request del atributo nuevo
         int numericAge = Integer.parseInt(age);
+        String email = JOptionPane.showInputDialog(this, update ? "New email:" : "Enter the employee email:");
+        if (email == null) return null;// añadimos un request del atributo nuevo
         String department = JOptionPane.showInputDialog(this, update ? "New department:" : "Enter the employee department:");
         if (department == null) return null;
         String salary = JOptionPane.showInputDialog(this, update ? "New salary:" : "Enter the employee salary:");
