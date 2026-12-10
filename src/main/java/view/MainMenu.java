@@ -57,6 +57,7 @@ public class MainMenu extends javax.swing.JFrame
         jDeleteAllButton = new javax.swing.JButton();
         jSearchButton = new javax.swing.JButton();
         jCountButton = new javax.swing.JButton();
+        jSalaryButton = new javax.swing.JButton();
         jBackground = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -145,7 +146,15 @@ public class MainMenu extends javax.swing.JFrame
                 jCountButtonActionPerformed(evt);
             }
         });
-        getContentPane().add(jCountButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 360, 180, 60));
+        getContentPane().add(jCountButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 360, 180, 60));
+
+        jSalaryButton.setText("List Employees By Salary");
+        jSalaryButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jSalaryButtonActionPerformed(evt);
+            }
+        });
+        getContentPane().add(jSalaryButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 360, 170, 60));
 
         jBackground.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         jBackground.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -289,6 +298,41 @@ public class MainMenu extends javax.swing.JFrame
         new EmployeeCount(this, true, controller).setVisible(true);
     }//GEN-LAST:event_jCountButtonActionPerformed
 
+    private void jSalaryButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jSalaryButtonActionPerformed
+        // TODO add your handling code here:
+        try
+        {
+            String salary = JOptionPane.showInputDialog(this, "Enter the minimum salary:");
+            if (salary == null) return;
+            List<Employee> employees = controller.listEmployeesBySalary(Double.parseDouble(salary.trim()));
+            if (employees.isEmpty())
+            {
+                JOptionPane.showMessageDialog(this, "No employees have a salary greater than " + salary.trim() + ".");
+                return;
+            }
+            StringBuilder sb = new StringBuilder();
+            for (Employee employee : employees)
+            {
+                sb.append("ID: ").append(employee.getId())
+                        .append(", Name: ").append(employee.getName())
+                        .append(", Age: ").append(employee.getAge())
+                        .append(", Email: ").append(employee.getEmail())
+                        .append(", Department: ").append(employee.getDepartment())
+                        .append(", Salary: ").append(employee.getSalary())
+                        .append("\n");
+            }
+            JOptionPane.showMessageDialog(this, sb.toString());
+        }
+        catch (NumberFormatException e)
+        {
+            showInvalidNumber();
+        }
+        catch (SQLException e)
+        {
+            showError("list", e);
+        }
+    }//GEN-LAST:event_jSalaryButtonActionPerformed
+
     private Employee requestEmployee(int id, boolean update)
     {
         String name = JOptionPane.showInputDialog(this, update ? "New name:" : "Enter the employee name:");
@@ -379,6 +423,7 @@ public class MainMenu extends javax.swing.JFrame
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jList;
     private javax.swing.JButton jListButton;
+    private javax.swing.JButton jSalaryButton;
     private javax.swing.JButton jSearchButton;
     private javax.swing.JLabel jUpdate;
     private javax.swing.JButton jUpdateButton;
