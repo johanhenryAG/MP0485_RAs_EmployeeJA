@@ -54,6 +54,11 @@ public class Controller
         return dao.searchEmployeesByName(name);
     }
     
+    public Employee findEmployeeById(int id) throws SQLException
+    {
+        return dao.findEmployeeById(id);
+    }   
+    
     public void deleteAllEmployees() throws SQLException //Añadimos la nueva funcionalidad
     {
         dao.deleteAllEmployees();

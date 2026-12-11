@@ -181,7 +181,35 @@ public class DaoImplJDBC implements Dao
         }
     }
     
-
+    @Override
+    // Devuelve UN Employee (no una lista) y recibe el ID a buscar
+    public Employee findEmployeeById(int id) throws SQLException
+    {
+        //Esto solo se necesita si queremos guardar varios empleados o objetos
+        //List<Employee> employees = new ArrayList<>();
+        
+        // La consulta tiene un hueco (?) para el ID que vamos a buscar
+        String query = "SELECT id, name, age, email, department, salary FROM employees WHERE id = ?";
+        
+        // Abrimos la conexión y preparamos la consulta (se cierran solas al salir del try)
+        try (Connection con = connect(); 
+                PreparedStatement ps = con.prepareStatement(query))
+        {   // Rellenamos el hueco 1 con el ID (int, así que setInt)      
+            ps.setInt(1, id);
+            // Ejecutamos la consulta DESPUÉS de rellenar el hueco
+            try (ResultSet rs = ps.executeQuery())
+            {   // Como mucho hay una fila, así que usamos if y no while
+                if (rs.next())
+                {   // Hay fila: construimos el empleado con sus 6 datos y lo devolvemos
+                    return new Employee(rs.getInt("id"), rs.getString("name"),
+                        rs.getInt("age"), rs.getString("email"),
+                        rs.getString("department"), rs.getDouble("salary"));
+                }
+            }
+        }
+        return null;
+    }
+    
     private void assignData(PreparedStatement ps, Employee employee) throws SQLException
     {
         ps.setString(1, employee.getName());

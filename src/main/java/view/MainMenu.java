@@ -59,6 +59,7 @@ public class MainMenu extends javax.swing.JFrame
         jCountButton = new javax.swing.JButton();
         jSalaryButton = new javax.swing.JButton();
         jListByDepartmentButton = new javax.swing.JButton();
+        jFindByIdButton = new javax.swing.JButton();
         jBackground = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -164,6 +165,14 @@ public class MainMenu extends javax.swing.JFrame
             }
         });
         getContentPane().add(jListByDepartmentButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 440, 180, 50));
+
+        jFindByIdButton.setText("Find employee By Id");
+        jFindByIdButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jFindByIdButtonActionPerformed(evt);
+            }
+        });
+        getContentPane().add(jFindByIdButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 440, 170, 50));
 
         jBackground.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         jBackground.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -389,6 +398,44 @@ public class MainMenu extends javax.swing.JFrame
         }
     }//GEN-LAST:event_jListByDepartmentButtonActionPerformed
 
+    private void jFindByIdButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jFindByIdButtonActionPerformed
+        // TODO add your handling code here:
+        try
+        {
+            String id = JOptionPane.showInputDialog(this, "Enter the id of the employee:");
+            
+            if (id == null) return;
+            
+            Employee employee = controller.findEmployeeById(Integer.parseInt(id.trim()));
+            
+            if (employee == null)
+            {
+                JOptionPane.showMessageDialog(this, "No employee was found with that ID");
+                return;
+            }
+            
+            // 5. Si existe, mostramos todos sus datos (sin for: es un solo empleado)
+            JOptionPane.showMessageDialog(this,
+                "ID: " + employee.getId()
+                + ", Name: " + employee.getName()
+                + ", Age: " + employee.getAge()
+                + ", Email: " + employee.getEmail()
+                + ", Department: " + employee.getDepartment()
+                + ", Salary: " + employee.getSalary());
+            
+        }
+        // 6a. El usuario escribió algo que no es un número
+        catch (NumberFormatException e)
+        {
+            showInvalidNumber();
+        }
+        
+        catch(SQLException e)
+        {
+            showError("find", e);
+        }
+    }//GEN-LAST:event_jFindByIdButtonActionPerformed
+
     private Employee requestEmployee(int id, boolean update)
     {
         String name = JOptionPane.showInputDialog(this, update ? "New name:" : "Enter the employee name:");
@@ -478,6 +525,7 @@ public class MainMenu extends javax.swing.JFrame
     private javax.swing.JButton jDeleteButton;
     private javax.swing.JLabel jExit;
     private javax.swing.JButton jExitButton;
+    private javax.swing.JButton jFindByIdButton;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jList;
     private javax.swing.JButton jListButton;
