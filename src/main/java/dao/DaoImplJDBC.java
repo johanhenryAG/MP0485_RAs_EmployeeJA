@@ -35,6 +35,7 @@ public class DaoImplJDBC implements Dao
                         + "name VARCHAR(50), "
                         + "age INT, "
                         + "email VARCHAR(50), "
+                        + "phone INT, "
                         + "department VARCHAR(50), "
                         + "salary DOUBLE)");
             }
@@ -46,7 +47,7 @@ public class DaoImplJDBC implements Dao
     @Override
     public void addEmployee(Employee employee) throws SQLException
     {
-        String query = "INSERT INTO employees (name, age, email, department, salary) VALUES (?, ?, ?, ?, ?)";//Añado el nuevo atributo y le pongo un ? mas
+        String query = "INSERT INTO employees (name, age, email, phone, department, salary) VALUES (?, ?, ?, ?, ?, ?)";//Añado el nuevo atributo y le pongo un ? mas
         try (Connection con = connect(); PreparedStatement ps = con.prepareStatement(query))
         {
             assignData(ps, employee);
@@ -57,11 +58,11 @@ public class DaoImplJDBC implements Dao
     @Override
     public boolean updateEmployee(Employee employee) throws SQLException
     {
-        String query = "UPDATE employees SET name=?, age=?, email=?, department=?, salary=? WHERE id=?";//añado el atributo
+        String query = "UPDATE employees SET name=?, age=?, email=?, phone=? department=?, salary=? WHERE id=?";//añado el atributo
         try (Connection con = connect(); PreparedStatement ps = con.prepareStatement(query))
         {
             assignData(ps, employee);
-            ps.setInt(6, employee.getId());//cambiamos el 5 por 6 ya que se añadió un nuevo atributo
+            ps.setInt(7, employee.getId());//cambiamos el 5 por 6 ya que se añadió un nuevo atributo
             return ps.executeUpdate() > 0;
         }
     }
@@ -94,13 +95,13 @@ public class DaoImplJDBC implements Dao
     {
         List<Employee> employees = new ArrayList<>();
         try (Connection con = connect();
-                PreparedStatement ps = con.prepareStatement("SELECT id, name, age, email, department, salary FROM employees");//añado el nombre del atributo
+                PreparedStatement ps = con.prepareStatement("SELECT id, name, age, email, phone, department, salary FROM employees");//añado el nombre del atributo
                 ResultSet rs = ps.executeQuery())
         {
             while (rs.next())
             {
                 employees.add(new Employee(rs.getInt("id"), rs.getString("name"),
-                        rs.getInt("age"), rs.getString("email"), rs.getString("department"), rs.getDouble("salary")));//añado el nuevo atributo con su tipo de dato
+                        rs.getInt("age"), rs.getString("email"),rs.getString("phone"), rs.getString("department"), rs.getDouble("salary")));//añado el nuevo atributo con su tipo de dato
             }
         }
         return employees;
@@ -112,7 +113,7 @@ public class DaoImplJDBC implements Dao
     {
         List<Employee> employees = new ArrayList<>();
         
-        String query = "SELECT id, name, age, email, department, salary FROM employees WHERE salary > ?";
+        String query = "SELECT id, name, age, email, phone, department, salary FROM employees WHERE salary > ?";
         
         try (Connection con = connect(); 
                 PreparedStatement ps = con.prepareStatement(query))//añado el nombre del atributo
@@ -123,7 +124,7 @@ public class DaoImplJDBC implements Dao
                 while (rs.next())
                 {
                     employees.add(new Employee(rs.getInt("id"), rs.getString("name"),
-                        rs.getInt("age"), rs.getString("email"), rs.getString("department"), rs.getDouble("salary")));//añado el nuevo atributo con su tipo de dato
+                        rs.getInt("age"), rs.getString("email"), rs.getString("phone"), rs.getString("department"), rs.getDouble("salary")));//añado el nuevo atributo con su tipo de dato
                 }
             }
         }
@@ -135,7 +136,7 @@ public class DaoImplJDBC implements Dao
     {
         List<Employee> employees = new ArrayList<>();
         
-        String query = "SELECT id, name, age, email, department, salary FROM employees WHERE department = ?";
+        String query = "SELECT id, name, age, email, phone, department, salary FROM employees WHERE department = ?";
         
         try (Connection con = connect(); 
                 PreparedStatement ps = con.prepareStatement(query))//añado el nombre del atributo
@@ -146,7 +147,7 @@ public class DaoImplJDBC implements Dao
                 while (rs.next())
                 {
                     employees.add(new Employee(rs.getInt("id"), rs.getString("name"),
-                        rs.getInt("age"), rs.getString("email"), rs.getString("department"), rs.getDouble("salary")));//añado el nuevo atributo con su tipo de dato
+                        rs.getInt("age"), rs.getString("email"), rs.getString("phone"), rs.getString("department"), rs.getDouble("salary")));//añado el nuevo atributo con su tipo de dato
                 }
             }
         }
@@ -157,7 +158,7 @@ public class DaoImplJDBC implements Dao
     public List<Employee> searchEmployeesByName(String name) throws SQLException
     {
         List<Employee> employees = new ArrayList<>();
-        String query = "SELECT id, name, age, email, department, salary FROM employees WHERE name LIKE ?";
+        String query = "SELECT id, name, age, email, phone, department, salary FROM employees WHERE name LIKE ?";
         try (Connection con = connect(); PreparedStatement ps = con.prepareStatement(query))
         {
             ps.setString(1, "%" + name + "%");
@@ -165,7 +166,7 @@ public class DaoImplJDBC implements Dao
             while (rs.next())
             {
                 employees.add(new Employee(rs.getInt("id"), rs.getString("name"),
-                        rs.getInt("age"), rs.getString("email"), rs.getString("department"), rs.getDouble("salary")));
+                        rs.getInt("age"), rs.getString("email"), rs.getString("phone"), rs.getString("department"), rs.getDouble("salary")));
             }
         }
         return employees;
@@ -186,7 +187,8 @@ public class DaoImplJDBC implements Dao
         ps.setString(1, employee.getName());
         ps.setInt(2, employee.getAge());
         ps.setString(3, employee.getEmail()); //añado el nuevo atributo con su tipo de dato y el numero de orden
-        ps.setString(4, employee.getDepartment());
-        ps.setDouble(5, employee.getSalary());
+        ps.setString(4, employee.getPhone());
+        ps.setString(5, employee.getDepartment());
+        ps.setDouble(6, employee.getSalary());
     }
 }

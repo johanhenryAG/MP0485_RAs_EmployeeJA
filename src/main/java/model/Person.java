@@ -6,13 +6,15 @@ public class Person
     private String name;
     private int age;
     private String email;//nuevo atributo
+    private String phone;
 
-    public Person(int id, String name, int age, String email)//añado el email al constructor
+    public Person(int id, String name, int age, String email, String phone)//añado el email al constructor
     {
         this.id = id;
         this.name = name;
         this.age = age;
         this.email = email;//nuevo atributo
+        this.phone = phone;
     }
 
     public int getId()
@@ -52,5 +54,15 @@ public class Person
     public void setEmail(String email) {
         this.email = email;
     }//conseguir email
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public void setPhone(String phone) {
+        this.phone = phone;
+    }
+    
+    
     
 }
