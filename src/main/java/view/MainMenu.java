@@ -58,6 +58,7 @@ public class MainMenu extends javax.swing.JFrame
         jSearchButton = new javax.swing.JButton();
         jCountButton = new javax.swing.JButton();
         jSalaryButton = new javax.swing.JButton();
+        jListByDepartmentButton = new javax.swing.JButton();
         jBackground = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -155,6 +156,14 @@ public class MainMenu extends javax.swing.JFrame
             }
         });
         getContentPane().add(jSalaryButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 360, 170, 60));
+
+        jListByDepartmentButton.setText("List Employees By Department");
+        jListByDepartmentButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jListByDepartmentButtonActionPerformed(evt);
+            }
+        });
+        getContentPane().add(jListByDepartmentButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 440, 180, 50));
 
         jBackground.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         jBackground.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -329,9 +338,52 @@ public class MainMenu extends javax.swing.JFrame
         }
         catch (SQLException e)
         {
-            showError("list", e);
+            showError("department", e);
         }
     }//GEN-LAST:event_jSalaryButtonActionPerformed
+
+    private void jListByDepartmentButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jListByDepartmentButtonActionPerformed
+        // TODO add your handling code here:
+        
+        // 1. pedir el departamento
+        try
+        {
+            String department = JOptionPane.showInputDialog(this, "Enter the name of department:");
+     
+        // 2. si cancela, salir
+        if (department == null) return;
+        
+        // 3. pedir la lista al controller
+        List<Employee> employees = controller.listEmployeesByDepartment(department.trim());
+        
+        // 4. si la lista está vacía, avisar y salir
+        if (employees.isEmpty())
+            {
+                JOptionPane.showMessageDialog(this, "There are no employees that belongs to " + department.trim() + ".");
+                return;
+            }
+        
+            // 5. si no, construir el texto con todos los datos y mostrarlo
+            StringBuilder sb = new StringBuilder();
+            for (Employee employee : employees)
+            {
+                sb.append("ID: ").append(employee.getId())
+                        .append(", Name: ").append(employee.getName())
+                        .append(", Age: ").append(employee.getAge())
+                        .append(", Email: ").append(employee.getEmail())
+                        .append(", Department: ").append(employee.getDepartment())
+                        .append(", Salary: ").append(employee.getSalary())
+                        .append("\n");
+            }
+            JOptionPane.showMessageDialog(this, sb.toString());
+        }        
+        
+        // 6. (en el catch) mostrar error si falla la base de datos        
+        catch (SQLException e)
+        {
+            showError("list", e);
+        }
+    }//GEN-LAST:event_jListByDepartmentButtonActionPerformed
 
     private Employee requestEmployee(int id, boolean update)
     {
@@ -423,6 +475,7 @@ public class MainMenu extends javax.swing.JFrame
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jList;
     private javax.swing.JButton jListButton;
+    private javax.swing.JButton jListByDepartmentButton;
     private javax.swing.JButton jSalaryButton;
     private javax.swing.JButton jSearchButton;
     private javax.swing.JLabel jUpdate;
