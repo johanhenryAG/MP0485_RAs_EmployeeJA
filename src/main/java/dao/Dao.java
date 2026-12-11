@@ -16,6 +16,8 @@ public interface Dao
     
     List<Employee> listEmployeesBySalary(double minSalary) throws SQLException; //Añadimos la nueva funcionalidad
     
+    List<Employee> listEmployeesByDepartment(String department) throws SQLException; //Añadimos una funcion nueva
+    
     List<Employee> searchEmployeesByName(String name) throws SQLException; //Añadimos la nueva funcionalidad
     
     void deleteAllEmployees() throws SQLException; //Añadimos la nueva funcionalidad

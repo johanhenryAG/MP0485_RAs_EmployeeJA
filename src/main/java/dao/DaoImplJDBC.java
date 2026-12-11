@@ -131,6 +131,29 @@ public class DaoImplJDBC implements Dao
     }
     
     @Override
+    public List<Employee> listEmployeesByDepartment(String department) throws SQLException
+    {
+        List<Employee> employees = new ArrayList<>();
+        
+        String query = "SELECT id, name, age, email, department, salary FROM employees WHERE department = ?";
+        
+        try (Connection con = connect(); 
+                PreparedStatement ps = con.prepareStatement(query))//añado el nombre del atributo
+        {        
+            ps.setString(1, department);
+            try (ResultSet rs = ps.executeQuery())
+            {
+                while (rs.next())
+                {
+                    employees.add(new Employee(rs.getInt("id"), rs.getString("name"),
+                        rs.getInt("age"), rs.getString("email"), rs.getString("department"), rs.getDouble("salary")));//añado el nuevo atributo con su tipo de dato
+                }
+            }
+        }
+        return employees;
+    }
+    
+    @Override
     public List<Employee> searchEmployeesByName(String name) throws SQLException
     {
         List<Employee> employees = new ArrayList<>();
@@ -138,13 +161,11 @@ public class DaoImplJDBC implements Dao
         try (Connection con = connect(); PreparedStatement ps = con.prepareStatement(query))
         {
             ps.setString(1, "%" + name + "%");
-            try (ResultSet rs = ps.executeQuery())
+            ResultSet rs = ps.executeQuery();
+            while (rs.next())
             {
-                while (rs.next())
-                {
-                    employees.add(new Employee(rs.getInt("id"), rs.getString("name"),
+                employees.add(new Employee(rs.getInt("id"), rs.getString("name"),
                         rs.getInt("age"), rs.getString("email"), rs.getString("department"), rs.getDouble("salary")));
-                }
             }
         }
         return employees;
