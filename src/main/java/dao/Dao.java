@@ -20,6 +20,8 @@ public interface Dao
     
     List<Employee> searchEmployeesByName(String name) throws SQLException; //Añadimos la nueva funcionalidad
     
+    Employee findEmployeeById(int id) throws SQLException; //Añadimos la nueva funcionalidad
+
     void deleteAllEmployees() throws SQLException; //Añadimos la nueva funcionalidad
     
     int countEmployees() throws SQLException; //Añadimos la nueva funcionalidad
